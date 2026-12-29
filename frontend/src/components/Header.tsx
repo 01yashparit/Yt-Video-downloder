@@ -13,7 +13,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           <Download className="size-5" aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-base font-bold leading-tight sm:text-lg">YouTube Downloader</h1>
+          <h1 className="truncate text-base font-bold leading-tight sm:text-lg">All Video Downloader</h1>
           <p className="muted truncate text-xs">Local Media Downloader</p>
         </div>
         <div className="line muted flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 font-mono text-[11px]">

@@ -1,6 +1,6 @@
 # Architecture Overview
 
-YashYT uses a decoupled client-server architecture designed for local and same-network (LAN) use.
+All Video Downloader uses a decoupled client-server architecture designed for local and same-network (LAN) use.
 
 ## System Flow
 

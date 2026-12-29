@@ -191,10 +191,13 @@ export function App() {
         )}
 
         <section className="card space-y-4 p-5 sm:p-6">
-          <div className="space-y-1">
-            <h2 className="text-[clamp(1.5rem,5vw,2.25rem)] font-bold leading-tight tracking-tight">Download YouTube Media</h2>
+          <div className="space-y-1.5">
+            <h2 className="text-[clamp(1.5rem,5vw,2.25rem)] font-bold leading-tight tracking-tight">All Video Downloader</h2>
             <p className="muted text-sm">
-              Enter a valid YouTube video URL to inspect actual available video and audio qualities.
+              Paste a video URL to inspect available video and audio qualities.
+            </p>
+            <p className="muted text-xs">
+              Supported sites: YouTube, Instagram, TikTok, X (Twitter), Facebook, Vimeo, Reddit, Twitch, Dailymotion, SoundCloud &amp; more.
             </p>
           </div>
           <UrlInput onSubmit={handleFetchInfo} isLoading={status === 'fetching'} onToast={toast} />

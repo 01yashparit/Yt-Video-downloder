@@ -1,6 +1,23 @@
-# YashYT — YouTube Media Downloader
+# All Video Downloader
 
-A local-first, mobile-friendly web application for inspecting and downloading YouTube media using a **React 19 + TypeScript + Vite + Tailwind CSS v4** frontend and a **FastAPI + `yt-dlp` + FFmpeg** backend.
+A local-first, mobile-friendly web application for inspecting and downloading videos and audio from YouTube and 1,000+ supported sites using a **React 19 + TypeScript + Vite + Tailwind CSS v4** frontend and a **FastAPI + `yt-dlp` + FFmpeg** backend.
+
+---
+
+## Supported Sites
+
+Powered by `yt-dlp`, **All Video Downloader** supports downloading from:
+- **YouTube** (videos, Shorts, music)
+- **Instagram** (Reels, posts, stories)
+- **TikTok**
+- **X (Twitter)**
+- **Facebook**
+- **Vimeo**
+- **Reddit**
+- **Twitch** (VODs & clips)
+- **Dailymotion**
+- **SoundCloud**
+- *...and 1,000+ other sites supported by `yt-dlp`.*
 
 ---
 

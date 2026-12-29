@@ -15,7 +15,7 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onSubmit, isLoading, onToast
 
   const validateUrl = (value: string): boolean => {
     if (!value.trim()) {
-      setError('Please enter a YouTube video URL');
+      setError('Please enter a video URL');
       return false;
     }
     try {
@@ -64,9 +64,9 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onSubmit, isLoading, onToast
               setUrl(e.target.value);
               if (error) setError(null);
             }}
-            placeholder="Paste YouTube video URL here"
+            placeholder="Paste video URL here (YouTube, Instagram, TikTok, X...)"
             disabled={isLoading}
-            aria-label="YouTube video URL"
+            aria-label="Video URL"
             aria-invalid={!!error}
             className="line solid min-h-12 w-full rounded-xl py-3 pl-12 pr-14 text-base outline-none transition focus:ring-2 focus:ring-orange-400/50 disabled:opacity-60"
             style={error ? { borderColor: '#ef4444', boxShadow: '0 0 0 3px rgba(239,68,68,.2)' } : undefined}

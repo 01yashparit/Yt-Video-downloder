@@ -8,7 +8,7 @@ from app.utils.config import settings
 from app.utils.logger import logger
 
 app = FastAPI(
-    title="YouTube Video Downloader Local Backend",
+    title="All Video Downloader Local Backend",
     description="Local-first backend service for downloading media.",
     version="0.1.0"
 )
@@ -37,4 +37,4 @@ app.include_router(downloader_router)
 
 @app.get("/")
 async def root():
-    return {"message": "YouTube Downloader Backend API is active", "health": "/health"}
+    return {"message": "All Video Downloader Backend API is active", "health": "/health"}

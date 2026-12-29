@@ -91,7 +91,7 @@ export const StatusSection: React.FC<StatusSectionProps> = ({
         </div>
         <h3 className="mt-3 text-base font-medium">No URL Entered</h3>
         <p className="muted mx-auto mt-1 max-w-sm text-sm">
-          Paste a YouTube video link above and click <b>Fetch Info</b> to view available download qualities.
+          Paste a video link above and click <b>Fetch Info</b> to view available download qualities.
         </p>
       </div>
     );
