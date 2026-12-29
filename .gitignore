@@ -21,3 +21,11 @@ temp/*
 .DS_Store
 .vscode/
 .idea/
+
+# Private / Internal Docs, Personal Scripts & Backups
+youtube-downloader-docs/
+/setup.sh
+/run.sh
+/*.bat
+*.bak
+*.bak*

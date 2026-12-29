@@ -1,56 +1,78 @@
-# YouTube Media Downloader (Personal / Local Use)
+# YashYT — YouTube Media Downloader
 
-A local, personal-use web application for downloading YouTube media using a React + Vite + TypeScript frontend and a FastAPI backend with `yt-dlp` and `FFmpeg`.
+A local-first, mobile-friendly web application for inspecting and downloading YouTube media using a **React 19 + TypeScript + Vite + Tailwind CSS v4** frontend and a **FastAPI + `yt-dlp` + FFmpeg** backend.
+
+---
+
+## Features
+
+- **Dynamic Format Discovery**: Inspects real available video and audio streams via `yt-dlp` (no hardcoded quality lists).
+- **Automatic Stream Merging**: Merges separate high-resolution video and audio streams with `FFmpeg`.
+- **Mobile-First UI & LAN Access**: Use on your PC (`localhost:5173`) or from your phone/tablet on the same Wi-Fi (`http://<LAN-IP>:5173`).
+- **Real-Time Progress**: Live download percentage, speed, byte counts, and browser save-to-disk support.
+- **Dark & Light Themes**: Clean, responsive interface with persistent theme selection.
+
+---
 
 ## Prerequisites
 
-- **Node.js**: v18+ (v22 recommended)
-- **npm**: v10+
-- **Python**: 3.10+
-- **FFmpeg**: Installed on host system and available in PATH (required for merging separate high-quality video and audio streams).
+- **Python** 3.10+
+- **Node.js** 18+ and **npm** 10+
+- **FFmpeg** installed and available on `PATH` (required for merging separate video/audio streams)
 
-## Architecture
+---
 
-- **Frontend**: React, Vite, TypeScript, Tailwind CSS (`frontend/`)
-- **Backend**: Python, FastAPI, `yt-dlp`, Pydantic (`backend/`)
-- **Storage**: Media files are saved locally to `downloads/`. Temporary processing files use `temp/`.
+## Quick Start (Cross-Platform Scripts)
 
-## Setup & Running
+All install and run scripts are located in the [`scripts/`](scripts/) folder and use a standard Python virtual environment (`backend/venv`).
 
-### 1. Backend Setup
+| OS | Install Dependencies | Run App |
+| :--- | :--- | :--- |
+| **Linux** | `./scripts/install.sh` | `./scripts/run.sh` |
+| **Windows** | `scripts\install.bat` | `scripts\run.bat` |
+| **macOS** | Double-click `scripts/install.command` | Double-click `scripts/run.command` |
+
+---
+
+## Manual Setup
+
+### 1. Backend (`backend/venv`)
 
 ```bash
 cd backend
 python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Start FastAPI server
-uvicorn app.main:app --host 127.0.0.1 --port 8000
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-The backend health endpoint can be verified at: `http://127.0.0.1:8000/health`.
-
-### 2. Frontend Setup
+### 2. Frontend
 
 ```bash
 cd frontend
 npm install
-
-# Start Vite dev server
-npm run dev
+npm run dev -- --host 0.0.0.0
 ```
 
-Open your browser at `http://localhost:5173`.
+---
 
-## Usage
+## Accessing the App
 
-1. Open the local web application in your browser (`http://localhost:5173`).
-2. Paste a valid YouTube video URL into the input field.
-3. Click **Fetch Info**. The backend will inspect `yt-dlp` format information and display actual available resolutions (e.g. 2160p, 1440p, 1080p, 720p, or Audio Only).
-4. Select your preferred format and click **Download Selected**.
-5. Real-time download progress and speed will display. Once finished, the file will be saved in your local `downloads/` directory.
+- **Local PC**: `http://localhost:5173`
+- **Same-Network Devices (Phone / Tablet)**: `http://<YOUR-PC-LAN-IP>:5173`
+  - Both devices must be on the same Wi-Fi/LAN.
+  - The FastAPI backend stays on `127.0.0.1:8000`; Vite proxies `/api` and `/health` requests.
+  - If another device cannot connect, allow TCP port `5173` in your firewall.
 
-## Download Location
+---
 
-Downloaded media files are automatically saved to the local `downloads/` folder inside the project root directory. Unused temporary processing files are cleaned automatically.
+## Documentation
+
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Legal & Personal Use Notice](docs/LEGAL.md)
+
+---
+
+## Legal Disclaimer
+
+This project is intended for **personal and authorized use only**. Only download content you own or have explicit permission to download, and respect YouTube's Terms of Service and applicable copyright laws. See [docs/LEGAL.md](docs/LEGAL.md) for details.
